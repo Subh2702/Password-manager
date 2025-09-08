@@ -1,0 +1,59 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kitaab Vault</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🔐 Kitaab</h1>
+      <div class="spacer"></div>
+      <button id="lockBtn" title="Lock vault">Lock</button>
+    </header>
+
+    <section id="lockedView" class="hidden">
+      <p>Enter master password to unlock.</p>
+      <input id="masterInput" type="password" placeholder="Master password" />
+      <button id="unlockBtn">Unlock</button>
+    </section>
+
+    <section id="vaultView" class="hidden">
+      <div class="controls">
+        <input id="searchBox" placeholder="Search by site or username" />
+        <button id="addBtn">+ Add</button>
+      </div>
+      <ul id="list"></ul>
+      <details>
+        <summary>Password Generator</summary>
+        <div class="gen">
+          <label>Length <input id="genLen" type="number" min="8" max="64" value="16"></label>
+          <label><input id="genUpper" type="checkbox" checked> A-Z</label>
+          <label><input id="genLower" type="checkbox" checked> a-z</label>
+          <label><input id="genDigits" type="checkbox" checked> 0-9</label>
+          <label><input id="genSymbols" type="checkbox"> symbols</label>
+          <button id="genBtn">Generate</button>
+          <input id="genOut" readonly>
+        </div>
+      </details>
+    </section>
+
+    <dialog id="entryDialog">
+      <form method="dialog">
+        <h3 id="dlgTitle">Add Entry</h3>
+        <label>Site (origin): <input id="dlgOrigin" placeholder="https://example.com" required></label>
+        <label>Username: <input id="dlgUser" required></label>
+        <label>Password: <input id="dlgPass" required></label>
+        <menu>
+          <button value="cancel">Cancel</button>
+          <button id="dlgSave" value="default">Save</button>
+        </menu>
+      </form>
+    </dialog>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
