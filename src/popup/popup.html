@@ -30,13 +30,25 @@
       <details>
         <summary>Password Generator</summary>
         <div class="gen">
-          <label>Length <input id="genLen" type="number" min="8" max="64" value="16"></label>
-          <label><input id="genUpper" type="checkbox" checked> A-Z</label>
-          <label><input id="genLower" type="checkbox" checked> a-z</label>
-          <label><input id="genDigits" type="checkbox" checked> 0-9</label>
-          <label><input id="genSymbols" type="checkbox"> symbols</label>
-          <button id="genBtn">Generate</button>
-          <input id="genOut" readonly>
+          <div class="gen-row">
+            <label>Length <input id="genLen" type="number" min="8" max="64" value="16"></label>
+            <button id="genBtn">Generate</button>
+          </div>
+          <div class="gen-options">
+            <label><input id="genUpper" type="checkbox" checked> A-Z</label>
+            <label><input id="genLower" type="checkbox" checked> a-z</label>
+            <label><input id="genDigits" type="checkbox" checked> 0-9</label>
+            <label><input id="genSymbols" type="checkbox"> symbols</label>
+          </div>
+          <div class="gen-advanced">
+            <label><input id="genExcludeSimilar" type="checkbox"> Exclude similar (il1Lo0O)</label>
+            <label><input id="genExcludeAmbiguous" type="checkbox"> Exclude ambiguous</label>
+          </div>
+          <div class="gen-output">
+            <input id="genOut" readonly placeholder="Generated password will appear here">
+            <button id="copyGenBtn">Copy</button>
+          </div>
+          <div id="strengthIndicator" class="strength-indicator">Strength: -</div>
         </div>
       </details>
     </section>
@@ -46,7 +58,18 @@
         <h3 id="dlgTitle">Add Entry</h3>
         <label>Site (origin): <input id="dlgOrigin" placeholder="https://example.com" required></label>
         <label>Username: <input id="dlgUser" required></label>
-        <label>Password: <input id="dlgPass" required></label>
+        <div class="password-field">
+          <label>Password: 
+            <div class="password-input-container">
+              <input id="dlgPass" type="password" required>
+              <button type="button" id="dlgPassToggle" class="password-toggle">👁️</button>
+            </div>
+          </label>
+          <div id="dlgPassStrength" class="password-strength"></div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" id="dlgGenerate" class="generate-btn">Generate Password</button>
+        </div>
         <menu>
           <button value="cancel">Cancel</button>
           <button id="dlgSave" value="default">Save</button>

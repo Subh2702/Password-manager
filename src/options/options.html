@@ -17,6 +17,34 @@
       <button id="lockBtn">Lock Now</button>
     </section>
     <section>
+      <h3>Auto-Save</h3>
+      <label><input id="autoSaveEnabled" type="checkbox" checked> Enable auto-save prompts</label>
+      <p style="font-size: 0.9em; color: #666; margin: 8px 0;">Kitaab will offer to save credentials when you type them on websites.</p>
+      <button id="saveAutoSaveBtn">Save Settings</button>
+    </section>
+    <section>
+      <h3>Import</h3>
+      <p>Import passwords from other password managers.</p>
+      <div class="import-section">
+        <label for="importFormat">Format:</label>
+        <select id="importFormat">
+          <option value="bitwarden">Bitwarden</option>
+          <option value="1password">1Password</option>
+          <option value="lastpass">LastPass</option>
+          <option value="chrome">Chrome</option>
+          <option value="firefox">Firefox</option>
+          <option value="kitaab">Kitaab</option>
+        </select>
+        <input type="file" id="importFile" accept=".json,.csv" />
+        <button id="importBtn">Import</button>
+      </div>
+      <div id="importResults" class="hidden">
+        <h4>Import Results</h4>
+        <div id="importedCount"></div>
+        <div id="importErrors"></div>
+      </div>
+    </section>
+    <section>
       <h3>Export</h3>
       <p>Exports encrypted entries + KDF salt (no master password).</p>
       <button id="exportBtn">Export JSON</button>

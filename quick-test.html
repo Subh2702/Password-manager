@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitaab Quick Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            border-color: #1976d2;
+            outline: none;
+        }
+        button {
+            background: #1976d2;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #125ea2;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Kitaab Quick Test</h1>
+        
+        <div id="status" class="status info">
+            Testing extension availability...
+        </div>
+
+        <form id="testForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password">
+            </div>
+            
+            <button type="button" onclick="testExtension()">Test Extension</button>
+            <button type="submit">Submit (Test Auto-Save)</button>
+        </form>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function testExtension() {
+            updateStatus('Testing extension...', 'info');
+            
+            // Test if Chrome APIs are available
+            if (typeof chrome === 'undefined') {
+                updateStatus('❌ Chrome extension APIs not available. Make sure you\'re using Chrome/Edge and the extension is installed.', 'error');
+                return;
+            }
+            
+            if (!chrome.runtime) {
+                updateStatus('❌ Chrome runtime not available. Extension may not be properly loaded.', 'error');
+                return;
+            }
+            
+            updateStatus('✅ Chrome APIs available. Testing extension communication...', 'success');
+            
+            // Test extension communication
+            chrome.runtime.sendMessage({ type: 'PING' }, (response) => {
+                if (chrome.runtime.lastError) {
+                    updateStatus(`❌ Extension communication failed: ${chrome.runtime.lastError.message}`, 'error');
+                    return;
+                }
+                
+                if (response && response.ok) {
+                    if (response.unlocked) {
+                        updateStatus('✅ Extension is working and vault is unlocked! Ready for testing.', 'success');
+                    } else {
+                        updateStatus('⚠️ Extension is working but vault is locked. Please unlock it in the popup.', 'info');
+                    }
+                } else {
+                    updateStatus(`❌ Extension not responding properly: ${response ? response.error : 'No response'}`, 'error');
+                }
+            });
+        }
+
+        // Form submission handler
+        document.getElementById('testForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            updateStatus(`Form submitted with username: ${username}. If auto-save is working, you should see a prompt asking to save these credentials.`, 'info');
+        });
+
+        // Auto-test on page load
+        window.addEventListener('load', () => {
+            console.log('Kitaab quick test page loaded');
+            console.log('Chrome APIs available:', typeof chrome !== 'undefined');
+            testExtension();
+        });
+    </script>
+</body>
+</html>

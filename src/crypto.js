@@ -55,6 +55,7 @@ export function randomIV() {
 }
 
 export function bytesToBase64(bytes) {
+  // Use TextDecoder fallback to avoid stack overflows on large arrays
   let binary = '';
   const chunkSize = 0x8000;
   for (let i = 0; i < bytes.length; i += chunkSize) {
@@ -65,7 +66,11 @@ export function bytesToBase64(bytes) {
 }
 
 export function base64ToBytes(b64) {
-  const binary = atob(b64);
+  // Gracefully handle URL-safe base64 variants
+  const normalized = b64.replace(/-/g, '+').replace(/_/g, '/');
+  const padLength = (4 - (normalized.length % 4)) % 4;
+  const padded = normalized + '='.repeat(padLength);
+  const binary = atob(padded);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
